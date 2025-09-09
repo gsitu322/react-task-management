@@ -1,6 +1,6 @@
 import noProjectImg from "../assets/no-projects.png";
 
-export default function LandingContent() {
+export default function LandingContent({ onCreateNewProjectBtnClicked }) {
   return (
     <div className="mt-24 text-center w-2/3">
       <img
@@ -14,7 +14,10 @@ export default function LandingContent() {
       <p className="text-stone-400 mb-4">
         Select a project or get started with a new one
       </p>
-      <button className="px-6 py-2 rounded-md bg-stone-800 text-stone-50 hover:bg-stone-950">
+      <button
+        onClick={onCreateNewProjectBtnClicked}
+        className="px-6 py-2 rounded-md bg-stone-800 text-stone-50 hover:bg-stone-950"
+      >
         Create new project
       </button>
     </div>
