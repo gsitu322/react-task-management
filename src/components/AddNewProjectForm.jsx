@@ -1,24 +1,43 @@
-export default function AddNewProjectForm({ onCancelBtnClicked }) {
-  function handleCancelClick() {}
+import { useRef } from "react";
 
-  function handleSumit() {}
+export default function AddNewProjectForm({
+  onCancelBtnClicked,
+  addNewProjectHandler,
+}) {
+  const formRef = useRef();
+
+  function handleSumit(e) {
+    e.preventDefault();
+
+    // Using FormData to grab everything from the form
+    const formData = new FormData(formRef.current);
+    const data = Object.fromEntries(formData.entries());
+
+    addNewProjectHandler(data);
+  }
 
   return (
-    <form className="mt-4">
+    <form ref={formRef} className="mt-4" onSubmit={handleSumit}>
       <label className="text-sm font-bold uppercase text-stone-500">
         Title
       </label>
-      <input className="mb-4 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 text-stone-600 focus:outline-none focus:border-stone-600" />
-
+      <input
+        name="title"
+        className="mb-4 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 text-stone-600 focus:outline-none focus:border-stone-600"
+      />
       <label className="text-sm font-bold uppercase text-stone-500">
         Description
       </label>
-      <textarea className="mb-4 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 text-stone-600 focus:outline-none focus:border-stone-600" />
+      <textarea
+        name="description"
+        className="mb-4 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 text-stone-600 focus:outline-none focus:border-stone-600"
+      />
       <label className="text-sm font-bold uppercase text-stone-500">
         Due Date
       </label>
       <input
         type="date"
+        name="date"
         className="mb-4 w-full p-1 border-b-2 rounded-sm border-stone-300 bg-stone-200 text-stone-600 focus:outline-none focus:border-stone-600"
       />
       <button

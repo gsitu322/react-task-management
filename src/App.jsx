@@ -17,9 +17,16 @@ function App() {
     setIsAddingNewProject(false);
   }
 
+  function addNewProjectHandler(projectData) {
+    setProjects((prevProjects) => [...prevProjects, projectData]);
+  }
+
   return (
     <main className="h-screen flex gap-8">
-      <SideBar projects={projects} onCreateNewProjectBtnClicked={handleAddNewProjectBtnClicked} />
+      <SideBar
+        projects={projects}
+        onCreateNewProjectBtnClicked={handleAddNewProjectBtnClicked}
+      />
       {!isAddingNewProject ? (
         <LandingContent
           onCreateNewProjectBtnClicked={handleAddNewProjectBtnClicked}
@@ -27,6 +34,7 @@ function App() {
       ) : (
         <AddNewProjectForm
           onCancelBtnClicked={handleCancelNewProjectBtnClicked}
+          addNewProjectHandler={addNewProjectHandler}
         />
       )}
     </main>
