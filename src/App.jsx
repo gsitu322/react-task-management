@@ -3,6 +3,7 @@ import SideBar from "./components/SideBar";
 
 import LandingContent from "./components/LandingContent";
 import NewProject from "./components/NewProject";
+import ViewProject from "./components/ViewProject";
 
 function App() {
   const [projectState, setProjectState] = useState({
@@ -30,11 +31,18 @@ function App() {
 
   function addNewProjectHandler(projectData) {
     setProjectState((prevProjectState) => {
-      console.log([...prevProjectState.projects, projectData]);
-
       return {
-        selectedProjectId: null,
+        selectedProjectId: undefined,
         projects: [...prevProjectState.projects, projectData],
+      };
+    });
+  }
+
+  function handleViewProjectBtnHandler(id) {
+    setProjectState((prevProjectState) => {
+      return {
+        ...prevProjectState,
+        selectedProjectId: id,
       };
     });
   }
@@ -55,7 +63,7 @@ function App() {
       />
     );
   } else {
-    content = <div>Show the proejct details</div>;
+    content = <ViewProject />;
   }
 
   return (
@@ -63,6 +71,7 @@ function App() {
       <SideBar
         projectState={projectState}
         onCreateNewProjectBtnClicked={handleAddNewProjectBtnClicked}
+        onViewProjectBtnClicked={handleViewProjectBtnHandler}
       />
       {content}
     </main>

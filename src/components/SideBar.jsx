@@ -2,15 +2,15 @@ import Button from "./Button";
 
 export default function SideBar({
   onCreateNewProjectBtnClicked,
-  viewProjectHandler,
+  onViewProjectBtnClicked,
   projectState,
 }) {
   const projectList = projectState.projects.map((projectDetails, index) => {
     return (
       <div className="mb-4" key={index}>
         <button
-          onClick={() => viewProjectHandler(index)}
-          className="px-6 py-2 rounded-md bg-stone-800 text-stone-50 hover:bg-stone-950"
+          onClick={() => onViewProjectBtnClicked(index)}
+          className="w-full text-left px-2 py-1 rounded-sm my-1 hover:text-stone-200 hover:bg-stone-800"
         >
           {projectDetails.title}
         </button>
