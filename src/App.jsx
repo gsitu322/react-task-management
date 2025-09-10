@@ -2,11 +2,12 @@ import { useState } from "react";
 import SideBar from "./components/SideBar";
 
 import LandingContent from "./components/LandingContent";
-import AddNewProjectForm from "./components/AddNewProjectForm";
+import NewProject from "./components/NewProject";
 
 function App() {
   const [projects, setProjects] = useState([]);
   const [isAddingNewProject, setIsAddingNewProject] = useState(false);
+  const [viewProjectId, setViewProjectId] = useState(null);
 
   function handleAddNewProjectBtnClicked() {
     console.log("Clickinggg");
@@ -21,6 +22,10 @@ function App() {
     setProjects((prevProjects) => [...prevProjects, projectData]);
   }
 
+  function viewProjectHandler(id) {
+    setViewProjectId(id);
+  }
+
   return (
     <main className="h-screen flex gap-8">
       <SideBar
@@ -32,7 +37,7 @@ function App() {
           onCreateNewProjectBtnClicked={handleAddNewProjectBtnClicked}
         />
       ) : (
-        <AddNewProjectForm
+        <NewProject
           onCancelBtnClicked={handleCancelNewProjectBtnClicked}
           addNewProjectHandler={addNewProjectHandler}
         />
