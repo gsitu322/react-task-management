@@ -1,3 +1,5 @@
+import Tasks from "./Tasks";
+
 export default function ViewProject({ selectedProjectId, project, onDelete }) {
   const formattedDate = new Date(project.date).toLocaleDateString("en-US", {
     year: "numeric",
@@ -24,7 +26,7 @@ export default function ViewProject({ selectedProjectId, project, onDelete }) {
           {project.description}
         </p>
       </header>
-      TASK
+      <Tasks />
     </div>
   );
 }
