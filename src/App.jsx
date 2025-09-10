@@ -47,6 +47,15 @@ function App() {
     });
   }
 
+  function handleDeleteBtnClicked(id) {
+    setProjectState((prevProjectState) => {
+      return {
+        selectedProjectId: undefined,
+        projects: prevProjectState.projects.splice(id, 1),
+      };
+    });
+  }
+
   let content;
 
   if (projectState.selectedProjectId === null) {
@@ -66,6 +75,8 @@ function App() {
     content = (
       <ViewProject
         project={projectState.projects[projectState.selectedProjectId]}
+        selectedProjectId={projectState.selectedProjectId}
+        onDelete={handleDeleteBtnClicked}
       />
     );
   }
