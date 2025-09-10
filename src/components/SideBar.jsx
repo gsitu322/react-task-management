@@ -3,9 +3,9 @@ import Button from "./Button";
 export default function SideBar({
   onCreateNewProjectBtnClicked,
   viewProjectHandler,
-  projects,
+  projectState,
 }) {
-  const projectList = projects.map((projectDetails, index) => {
+  const projectList = projectState.projects.map((projectDetails, index) => {
     return (
       <div className="mb-4" key={index}>
         <button

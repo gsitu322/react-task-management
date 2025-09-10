@@ -5,43 +5,66 @@ import LandingContent from "./components/LandingContent";
 import NewProject from "./components/NewProject";
 
 function App() {
-  const [projects, setProjects] = useState([]);
-  const [isAddingNewProject, setIsAddingNewProject] = useState(false);
-  const [viewProjectId, setViewProjectId] = useState(null);
+  const [projectState, setProjectState] = useState({
+    selectedProjectId: undefined,
+    projects: [],
+  });
 
   function handleAddNewProjectBtnClicked() {
-    console.log("Clickinggg");
-    setIsAddingNewProject((prevState) => true);
+    setProjectState((prevProjectState) => {
+      return {
+        selectedProjectId: null,
+        projects: prevProjectState.projects,
+      };
+    });
   }
 
   function handleCancelNewProjectBtnClicked() {
-    setIsAddingNewProject(false);
+    setProjectState((prevProjectState) => {
+      return {
+        ...prevProjectState,
+        selectedProjectId: undefined,
+      };
+    });
   }
 
   function addNewProjectHandler(projectData) {
-    setProjects((prevProjects) => [...prevProjects, projectData]);
+    setProjectState((prevProjectState) => {
+      console.log([...prevProjectState.projects, projectData]);
+
+      return {
+        selectedProjectId: null,
+        projects: [...prevProjectState.projects, projectData],
+      };
+    });
   }
 
-  function viewProjectHandler(id) {
-    setViewProjectId(id);
+  let content;
+
+  if (projectState.selectedProjectId === null) {
+    content = (
+      <NewProject
+        onCancelBtnClicked={handleCancelNewProjectBtnClicked}
+        addNewProjectHandler={addNewProjectHandler}
+      />
+    );
+  } else if (projectState.selectedProjectId === undefined) {
+    content = (
+      <LandingContent
+        onCreateNewProjectBtnClicked={handleAddNewProjectBtnClicked}
+      />
+    );
+  } else {
+    content = <div>Show the proejct details</div>;
   }
 
   return (
     <main className="h-screen flex gap-8">
       <SideBar
-        projects={projects}
+        projectState={projectState}
         onCreateNewProjectBtnClicked={handleAddNewProjectBtnClicked}
       />
-      {!isAddingNewProject ? (
-        <LandingContent
-          onCreateNewProjectBtnClicked={handleAddNewProjectBtnClicked}
-        />
-      ) : (
-        <NewProject
-          onCancelBtnClicked={handleCancelNewProjectBtnClicked}
-          addNewProjectHandler={addNewProjectHandler}
-        />
-      )}
+      {content}
     </main>
   );
 }
