@@ -17,7 +17,7 @@ function App() {
       const taskId = Math.random();
       const newTask = {
         text: text,
-        projectId: selectedProjectId,
+        projectId: projectState.selectedProjectId,
         id: taskId,
       };
 
@@ -28,11 +28,19 @@ function App() {
     });
   }
 
-  function handleDeleteTask() {}
+  function handleDeleteTask(id) {
+    setProjectState((prevProjectState) => {
+      return {
+        ...prevProjectState,
+        tasks: prevProjectState.tasks.filter((task) => task.id !== id),
+      };
+    });
+  }
 
   function handleAddNewProjectBtnClicked() {
     setProjectState((prevProjectState) => {
       return {
+        ...prevProjectState,
         selectedProjectId: null,
         projects: prevProjectState.projects,
       };
@@ -51,6 +59,7 @@ function App() {
   function addNewProjectHandler(projectData) {
     setProjectState((prevProjectState) => {
       return {
+        ...prevProjectState,
         selectedProjectId: undefined,
         projects: [...prevProjectState.projects, projectData],
       };
@@ -69,6 +78,7 @@ function App() {
   function handleDeleteBtnClicked(id) {
     setProjectState((prevProjectState) => {
       return {
+        ...prevProjectState,
         selectedProjectId: undefined,
         projects: prevProjectState.projects.filter(
           (project) => project.id !== id
@@ -97,9 +107,14 @@ function App() {
       (project) => project.id === projectState.selectedProjectId
     );
 
+    let tasks = projectState.tasks.filter(
+      (task) => task.projectId === projectState.selectedProjectId
+    );
+
     content = (
       <ViewProject
         project={selectedProject}
+        tasks={tasks}
         onDelete={handleDeleteBtnClicked}
         onAddTask={handleAddTask}
         onDeleteTask={handleDeleteTask}

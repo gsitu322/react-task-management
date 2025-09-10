@@ -2,6 +2,7 @@ import Tasks from "./Tasks";
 
 export default function ViewProject({
   project,
+  tasks,
   onDelete,
   onAddTask,
   onDeleteTask,
@@ -31,7 +32,7 @@ export default function ViewProject({
           {project.description}
         </p>
       </header>
-      <Tasks onAddTask={onAddTask} onDeleteTask={onDeleteTask} />
+      <Tasks tasks={tasks} onAddTask={onAddTask} onDeleteTask={onDeleteTask} />
     </div>
   );
 }
