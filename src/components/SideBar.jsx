@@ -7,7 +7,7 @@ export default function SideBar({
 }) {
   const projectList = projectState.projects.map((projectDetails, index) => {
     return (
-      <div className="mb-4" key={index}>
+      <div className="mt-4" key={index}>
         <button
           onClick={() => onViewProjectBtnClicked(index)}
           className="w-full text-left px-2 py-1 rounded-sm my-1 hover:text-stone-200 hover:bg-stone-800"
