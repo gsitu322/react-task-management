@@ -1,6 +1,11 @@
 import Tasks from "./Tasks";
 
-export default function ViewProject({ selectedProjectId, project, onDelete }) {
+export default function ViewProject({
+  project,
+  onDelete,
+  onAddTask,
+  onDeleteTask,
+}) {
   const formattedDate = new Date(project.date).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
@@ -15,7 +20,7 @@ export default function ViewProject({ selectedProjectId, project, onDelete }) {
             {project.title}
           </h1>
           <button
-            onClick={() => onDelete(selectedProjectId)}
+            onClick={() => onDelete(project.id)}
             className="text-stone-600 hover:text-stone-950"
           >
             Delete
@@ -26,7 +31,7 @@ export default function ViewProject({ selectedProjectId, project, onDelete }) {
           {project.description}
         </p>
       </header>
-      <Tasks />
+      <Tasks onAddTask={onAddTask} onDeleteTask={onDeleteTask} />
     </div>
   );
 }

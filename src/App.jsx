@@ -9,7 +9,26 @@ function App() {
   const [projectState, setProjectState] = useState({
     selectedProjectId: undefined,
     projects: [],
+    tasks: [],
   });
+
+  function handleAddTask(text) {
+    setProjectState((prevProjectState) => {
+      const taskId = Math.random();
+      const newTask = {
+        text: text,
+        projectId: selectedProjectId,
+        id: taskId,
+      };
+
+      return {
+        ...prevProjectState,
+        tasks: [...prevProjectState.tasks, newTask],
+      };
+    });
+  }
+
+  function handleDeleteTask() {}
 
   function handleAddNewProjectBtnClicked() {
     setProjectState((prevProjectState) => {
@@ -51,7 +70,9 @@ function App() {
     setProjectState((prevProjectState) => {
       return {
         selectedProjectId: undefined,
-        projects: prevProjectState.projects.splice(id, 1),
+        projects: prevProjectState.projects.filter(
+          (project) => project.id !== id
+        ),
       };
     });
   }
@@ -72,11 +93,16 @@ function App() {
       />
     );
   } else {
+    const selectedProject = projectState.projects.find(
+      (project) => project.id === projectState.selectedProjectId
+    );
+
     content = (
       <ViewProject
-        project={projectState.projects[projectState.selectedProjectId]}
-        selectedProjectId={projectState.selectedProjectId}
+        project={selectedProject}
         onDelete={handleDeleteBtnClicked}
+        onAddTask={handleAddTask}
+        onDeleteTask={handleDeleteTask}
       />
     );
   }

@@ -26,6 +26,7 @@ export default function NewProject({
       return;
     }
 
+    data["id"] = Math.random();
     addNewProjectHandler(data);
   }
 
