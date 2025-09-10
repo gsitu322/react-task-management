@@ -63,7 +63,11 @@ function App() {
       />
     );
   } else {
-    content = <ViewProject />;
+    content = (
+      <ViewProject
+        project={projectState.projects[projectState.selectedProjectId]}
+      />
+    );
   }
 
   return (
@@ -72,6 +76,7 @@ function App() {
         projectState={projectState}
         onCreateNewProjectBtnClicked={handleAddNewProjectBtnClicked}
         onViewProjectBtnClicked={handleViewProjectBtnHandler}
+        selectedProjectId={projectState.selectedProjectId}
       />
       {content}
     </main>

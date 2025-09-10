@@ -4,13 +4,23 @@ export default function SideBar({
   onCreateNewProjectBtnClicked,
   onViewProjectBtnClicked,
   projectState,
+  selectedProjectId,
 }) {
   const projectList = projectState.projects.map((projectDetails, index) => {
+    let cssClass =
+      "w-full text-left px-2 py-1 rounded-sm my-1 hover:text-stone-200 hover:bg-stone-800";
+
+    if (selectedProjectId === index) {
+      cssClass += " bg-stone-800 text-stone-200";
+    } else {
+      cssClass += " text-stone-400";
+    }
+
     return (
-      <div className="mt-4" key={index}>
+      <div className="mt-3" key={index}>
         <button
           onClick={() => onViewProjectBtnClicked(index)}
-          className="w-full text-left px-2 py-1 rounded-sm my-1 hover:text-stone-200 hover:bg-stone-800"
+          className={cssClass}
         >
           {projectDetails.title}
         </button>
